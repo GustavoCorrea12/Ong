@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seja Voluntário</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+       <div class="header">
+          <div class="Menu">
+              <a href="index.html"> Quem somos </q> </a>
+              <a href="ong.html"> Ong's </a>
+              <a href="doação.html"> Doações </a>
+              <a href="formulário.html"> Seja um voluntário </a>
+          </div>
+        </div>  
+<img src='logo projeto.jpeg' alt="programmer-stock-img"
+width="80" height="80" />
+
+
+  <div class="breadcrumb">
+    Seja Voluntário
+  </div>
+
+  <main>
+    <h1>Seja Voluntário</h1>
+    <p>Junte-se a nós e ajude a transformar vidas! Preencha o formulário abaixo para se tornar um voluntário da nossa ONG.</p>
+
+    <form id="voluntarioForm">
+      <label for="nome">Nome completo:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="telefone">Telefone:</label>
+      <input type="tel" id="telefone" name="telefone" required>
+
+      <label for="idade">Idade:</label>
+      <input type="text" id="idade" name="idade">
+
+      <label for="disponibilidade">Disponibilidade:</label>
+      <select id="disponibilidade" name="disponibilidade" required>
+        <option value="">-- Selecione --</option>
+        <option value="manha">Manhã</option>
+        <option value="tarde">Tarde</option>
+        <option value="noite">Noite</option>
+        <option value="fim-de-semana">Fim de semana</option>
+      </select>
+
+      <label>Áreas de interesse:</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="area" value="alimentacao"> Alimentação / Distribuição de alimentos</label>
+        <label><input type="checkbox" name="area" value="educacao"> Educação / Apoio escolar</label>
+        <label><input type="checkbox" name="area" value="saude"> Saúde / Apoio social</label>
+        <label><input type="checkbox" name="area" value="eventos"> Organização de eventos</label>
+        <label><input type="checkbox" name="area" value="outros"> Outros</label>
+      </div>
+
+      <label for="observacoes">Observações adicionais:</label>
+      <textarea id="observacoes" name="observacoes" rows="4"></textarea>
+
+      <button type="submit">Enviar Inscrição</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>Contato: conectandosolidariedade@hotmail.com.br</p>
+  </footer>
+
+  <script>
+    // Funções de acessibilidade (compartilhadas)
+    let tamanhoFonte = 100;
+    function aumentarFonte() { tamanhoFonte += 10; document.body.style.fontSize = tamanhoFonte + "%"; }
+    function diminuirFonte() { tamanhoFonte -= 10; document.body.style.fontSize = tamanhoFonte + "%"; }
+    function toggleContraste() { document.body.classList.toggle("contraste"); }
+
+    // Formulário de voluntariado
+    document.getElementById('voluntarioForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("Inscrição enviada com sucesso! Entraremos em contato.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

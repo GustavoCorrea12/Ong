@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Metadados e título -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doações - ABC Paulista</title>
+
+  <!-- Link externo para o arquivo de estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Menu de navegação -->
+  <div class="header">
+    <div class="Menu">
+      <a href="index.html">Quem somos</a>
+      <a href="ong.html">Ong's</a>
+      <a href="doação.html">Doações</a>
+      <a href="formulário.html">Seja um voluntário</a>
+    </div>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="main-content">
+    <h1>Doações - ABC Paulista</h1>
+
+    <form id="formDoacao">
+      <label for="ongSelect">Escolha a ONG:</label>
+      <select id="ongSelect">
+        <option value="">-- Selecione --</option>
+        <option value="anjos">Anjos da Sopa do ABC</option>
+        <option value="idosos">Casa dos Velinhos</option>
+        <option value="educacao">Adote um Cidadão</option>
+      </select>
+
+      <div class="itens-doacao" id="itensDoacao">
+        <!-- Itens serão carregados aqui -->
+      </div>
+
+      <button type="submit">Enviar Doação</button>
+    </form>
+  </div>
+
+  <!-- Script de comportamento -->
+  <script>
+    const itensPorOng = {
+      anjos: [
+        { valor: "sopa", label: "Ingredientes para a sopa" },
+        { valor: "cobertor", label: "Cobertores" },
+        { valor: "roupas", label: "Roupas" },
+        { valor: "cesta", label: "Cestas básicas" },
+        { valor: "valor", label: "Contribuição em dinheiro" }
+      ],
+      idosos: [
+        { valor: "medicamentos", label: "Medicamentos" },
+        { valor: "roupas", label: "Roupas" },
+        { valor: "cestas", label: "Cestas básicas" },
+        { valor: "atividades", label: "Produtos de limpeza" },
+        { valor: "valor", label: "Contribuição em dinheiro" }
+      ],
+      educacao: [
+        { valor: "livros", label: "Produtos de limpeza" },
+        { valor: "uniformes", label: "Alimentos" },
+        { valor: "cestas", label: "Cestas básicas" },
+        { valor: "tecnologia", label: "Roupas" },
+        { valor: "valor", label: "Contribuição em dinheiro" }
+      ]
+    };
+
+    const ongSelect = document.getElementById("ongSelect");
+    const itensDoacaoDiv = document.getElementById("itensDoacao");
+
+    ongSelect.addEventListener("change", () => {
+      const valorOng = ongSelect.value;
+      itensDoacaoDiv.innerHTML = "";
+
+      if (valorOng && itensPorOng[valorOng]) {
+        itensPorOng[valorOng].forEach(item => {
+          const label = document.createElement("label");
+          label.innerHTML = `<input type="checkbox" name="doacao" value="${item.valor}"> ${item.label}`;
+          itensDoacaoDiv.appendChild(label);
+        });
+      }
+    });
+
+    document.getElementById("formDoacao").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Doação registrada com sucesso!");
+    });
+  </script>
+
+</body>
+</html>
